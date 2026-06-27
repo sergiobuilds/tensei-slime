@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# doc-registry-check <path>
+# Require project docs files to be named in docs/MASTER-MAP.md.
+set -uo pipefail
+
+F="${1:?usage: doc-registry-check <path>}"
+case "$F" in /*) ;; *) F="$PWD/$F" ;; esac
+BASE=$(basename "$F")
+
+case "$F" in *.md) ;; *) exit 0 ;; esac
+case "$F" in
+  */_versions/*|*/_archive/*|*/archive/*|*/archives/*|*/storage/*|*/node_modules/*|*/site/*|*/.git/*) exit 0 ;;
+  */work/*|*/dev/active/*|*/specs/*) exit 0 ;;
+esac
+
+case "$BASE" in
+  MASTER-MAP.md|CHRONICLE.md|README.md|SKILL.md|CHANGELOG.md|changelog.md) exit 0 ;;
+esac
+
+case "$F" in */docs/*) ;; *) exit 0 ;; esac
+
+DIR=$(dirname "$F")
+MAP=""
+while [ "$DIR" != "/" ] && [ -n "$DIR" ]; do
+  case "$DIR" in
+    */docs) [ -f "$DIR/MASTER-MAP.md" ] && { MAP="$DIR/MASTER-MAP.md"; break; } ;;
+  esac
+  DIR=$(dirname "$DIR")
+done
+[ -z "$MAP" ] && exit 0
+
+grep -qF "$BASE" "$MAP" 2>/dev/null && exit 0
+
+echo "block: '$BASE' is not registered in $MAP." >&2
+echo "  Add the file to the MasterMap Canonical Documents section before creating it." >&2
+exit 2

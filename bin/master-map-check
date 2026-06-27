@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# master-map-check <path> [content-file]
+# Validate the MasterMap contract: one top-level docs/MASTER-MAP.md, seven core sections, and final history.
+set -uo pipefail
+
+F="${1:?usage: master-map-check <path> [content-file]}"
+SRC="${2:-$F}"
+
+case "$F" in /*) ;; *) F="$PWD/$F" ;; esac
+BASE=$(basename "$F")
+
+case "$F" in
+  */_versions/*|*/_archive/*|*/archive/*|*/archives/*|*/storage/*|*/node_modules/*|*/site/*|*/.git/*) exit 0 ;;
+esac
+
+[ "$BASE" = "MASTER-MAP.md" ] || exit 0
+
+case "$F" in
+  */docs/MASTER-MAP.md) ;;
+  *)
+    echo "block: MasterMap must live at docs/MASTER-MAP.md: $F" >&2
+    exit 2
+    ;;
+esac
+
+PROJECT_DIR=$(dirname "$(dirname "$F")")
+DIR=$(dirname "$PROJECT_DIR")
+while [ "$DIR" != "/" ] && [ -n "$DIR" ]; do
+  if [ -f "$DIR/docs/MASTER-MAP.md" ]; then
+    echo "block: nested MasterMap found." >&2
+    echo "  child: $PROJECT_DIR" >&2
+    echo "  parent: $DIR/docs/MASTER-MAP.md" >&2
+    echo "  record child work in the parent MasterMap Work Tree instead." >&2
+    exit 2
+  fi
+  DIR=$(dirname "$DIR")
+done
+
+[ -f "$SRC" ] || exit 0
+
+fail=0
+prev=0
+
+require_heading() {
+  local num="$1"
+  local name="$2"
+  local line
+  line=$(grep -nE "^##[[:space:]]+$num[[:space:]]+$name([[:space:]]|\$|[—-])" "$SRC" 2>/dev/null | head -n 1 | cut -d: -f1)
+  if [ -z "$line" ]; then
+    echo "block: MasterMap missing section: ## $num $name" >&2
+    fail=1
+    return
+  fi
+  if [ "$line" -le "$prev" ]; then
+    echo "block: MasterMap section out of order: ## $num $name" >&2
+    fail=1
+    return
+  fi
+  prev="$line"
+}
+
+require_heading 1 "Project Seed"
+require_heading 2 "Current Map"
+require_heading 3 "Confirmed Scope"
+require_heading 4 "Work Tree"
+require_heading 5 "Open / Unconfirmed"
+require_heading 6 "Canonical Documents"
+require_heading 7 "Status"
+
+last_heading=$(grep -E '^##[[:space:]]+' "$SRC" 2>/dev/null | tail -n 1)
+if ! printf '%s\n' "$last_heading" | grep -Eq '^##[[:space:]]+([0-9]+[[:space:]]+)?(Change History|History)([[:space:]]|$|[—-])'; then
+  echo "block: final MasterMap section must be Change History or History. Current: ${last_heading:-none}" >&2
+  fail=1
+fi
+
+[ "$fail" -eq 0 ] || exit 2
+exit 0

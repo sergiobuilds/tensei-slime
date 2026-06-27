@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Tensei Slime Chronicle reminder. Non-blocking by design.
+set -uo pipefail
+
+if [ ! -f docs/CHRONICLE.md ]; then
+  exit 0
+fi
+
+cat <<'MSG'
+
+Tensei Slime Chronicle check
+
+If this commit includes decisions, manual operations, findings, or deferrals
+that do not appear in code, record one line in docs/CHRONICLE.md.
+
+MSG
+
+exit 0

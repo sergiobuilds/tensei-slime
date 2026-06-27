@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# doc-meta-check <path> [content-file]
+# Validate metadata for canonical Markdown documents.
+set -uo pipefail
+
+F="${1:?usage: doc-meta-check <path> [content-file]}"
+SRC="${2:-$F}"
+
+case "$F" in /*) ;; *) F="$PWD/$F" ;; esac
+BASE=$(basename "$F")
+
+case "$F" in
+  */_versions/*|*/_archive/*|*/archive/*|*/archives/*|*/storage/*|*/node_modules/*|*/site/*|*/.git/*) exit 0 ;;
+  */README.md|*/SKILL.md|*/CHANGELOG.md|*/changelog.md) exit 0 ;;
+  */docs/MASTER-MAP.md|*/docs/CHRONICLE.md) exit 0 ;;
+  */work/*|*/dev/active/*|*/specs/*) exit 0 ;;
+esac
+
+case "$F" in *.md) ;; *) exit 0 ;; esac
+case "$F" in */docs/*|*/governance/*|*/framework/*) ;; *) exit 0 ;; esac
+
+[ -f "$SRC" ] || exit 0
+
+fm=$(awk 'NR==1 && $0=="---"{f=1;next} f && $0=="---"{exit} f{print}' "$SRC")
+if [ -z "$fm" ]; then
+  echo "block: $F has no metadata frontmatter." >&2
+  echo "  required keys: doc_kind, status, version, canonical_path" >&2
+  exit 2
+fi
+
+err=""
+echo "$fm" | grep -qE '^doc_kind:[[:space:]]*(rule|fact|procedure|explanation|task|record|project-map|project-decision|project-material|project-work)[[:space:]]*$' \
+  || err="$err
+  doc_kind missing or invalid"
+echo "$fm" | grep -qE '^status:[[:space:]]*(canonical|working|archived|deprecated)[[:space:]]*$' \
+  || err="$err
+  status missing or invalid"
+echo "$fm" | grep -qE '^version:[[:space:]]*[0-9]{4}-[0-9]{2}-[0-9]{2}_v[0-9]+[[:space:]]*$' \
+  || err="$err
+  version missing or invalid"
+echo "$fm" | grep -qE '^canonical_path:[[:space:]]*(/[^[:space:]]+|self)[[:space:]]*$' \
+  || err="$err
+  canonical_path missing or invalid"
+
+if [ -n "$err" ]; then
+  echo "block: $F metadata contract violation:$err" >&2
+  exit 2
+fi
+exit 0

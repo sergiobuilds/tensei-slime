@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# project-scaffold <project-dir>
+# Create the MasterMap and Chronicle if they do not exist. Never overwrite existing files.
+set -euo pipefail
+
+DIR="${1:?usage: project-scaffold <project-dir>}"
+[ -d "$DIR" ] || { echo "no such directory: $DIR" >&2; exit 1; }
+DIR=$(cd "$DIR" && pwd -P)
+NAME=$(basename "$DIR")
+MASTER_MAP_CHECK="${TENSEI_MASTER_MAP_CHECK:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/master-map-check}"
+
+PARENT=$(dirname "$DIR")
+while [ "$PARENT" != "/" ] && [ -n "$PARENT" ]; do
+  if [ -f "$PARENT/docs/MASTER-MAP.md" ]; then
+    echo "block: create only one top-level MasterMap." >&2
+    echo "  requested: $DIR" >&2
+    echo "  parent: $PARENT/docs/MASTER-MAP.md" >&2
+    echo "  record this work in the parent Work Tree instead." >&2
+    exit 2
+  fi
+  PARENT=$(dirname "$PARENT")
+done
+
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+ROOT=$(dirname "$SCRIPT_DIR")
+mkdir -p "$DIR/docs"
+
+MAP="$DIR/docs/MASTER-MAP.md"
+CHR="$DIR/docs/CHRONICLE.md"
+TODAY=$(date +%F)
+made=()
+
+if [ ! -f "$MAP" ]; then
+  sed "s/Project Name/$NAME/g; s/2026-01-01/$TODAY/g" "$ROOT/templates/MASTER-MAP.md" > "$MAP"
+  made+=("MasterMap")
+fi
+
+if [ ! -f "$CHR" ]; then
+  sed "s/Project Name/$NAME/g; s/2026-01-01/$TODAY/g" "$ROOT/templates/CHRONICLE.md" > "$CHR"
+  made+=("Chronicle")
+fi
+
+if [ -x "$MASTER_MAP_CHECK" ]; then
+  "$MASTER_MAP_CHECK" "$MAP"
+fi
+
+if [ ${#made[@]} -gt 0 ]; then
+  echo "scaffold $NAME: ${made[*]}"
+else
+  echo "scaffold $NAME: already complete"
+fi
