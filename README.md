@@ -106,6 +106,7 @@ Tensei Slime은 문서를 네 종류로만 나눕니다.
 | Material | 원자료, 명세, 분석 | `docs/` |
 | Work | 진행 중인 작업 산출물 | 워크플로우별 작업 폴더 |
 
+검사기는 이를 `project-map`, `project-decision`, `project-material`, `project-work` 네 값으로만 받습니다.
 새 문서를 만들기 전에 먼저 어느 서랍에 들어갈지 정해야 합니다.
 들어갈 서랍이 없으면 새 문서를 만들지 않고 기존 정본에 흡수합니다.
 
@@ -118,7 +119,7 @@ Tensei Slime은 문서를 네 종류로만 나눕니다.
 - `MASTER-MAP.md`는 최상위 프로젝트의 `docs/` 아래 하나만 존재해야 합니다.
 - 하위 프로젝트는 별도 `MASTER-MAP.md`를 만들지 않고 상위 `MasterMap`에 기록해야 합니다.
 - `docs/` 안의 자료 문서는 `MasterMap`에 등록되어 있어야 합니다.
-- 정본 문서는 metadata 계약을 가져야 합니다.
+- 정본 문서는 Four Drawers 중 하나의 metadata 계약을 가져야 합니다.
 - 프로젝트 scaffold는 항상 같은 최소 구조를 만들어야 합니다.
 
 ## 구성 파일
@@ -159,10 +160,10 @@ git hook을 쓰려면 `hooks/pre-push.sample`을 프로젝트의 hook 경로에 
 | 스킬 | 원래 역할 |
 |---|---|
 | `tensei-slime` | 전체 Tensei Slime 모델 진입점 |
-| `slime-project` | `project-hygiene`: 현재/과거/문서/런타임을 나눠 보는 프로젝트 정리 |
-| `slime-root` | `home-tidy`: 레포 밖 workspace root 청소와 분류 |
-| `slime-save` | `savepoint` / `save`: 결정 기록, handoff, 작업 종료 반영 |
-| `slime-wiw` | `wiw`: 대화 중 의도와 성공기준을 정본 기준으로 다시 비추는 거울 |
+| `hygiene` | 현재/과거/문서/런타임을 나눠 보는 프로젝트 정리 |
+| `tidy` | 레포 밖 workspace root 청소와 분류 |
+| `savepoint` | 결정 기록, handoff, 작업 종료 반영 |
+| `wiw` | 대화 중 의도와 성공기준을 정본 기준으로 다시 비추는 거울 |
 
 ## 한 줄 요약
 

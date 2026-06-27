@@ -70,6 +70,7 @@ Tensei Slime은 문서 서랍을 네 개만 허용합니다.
 | Material | Source material, specs, analysis | `docs/` |
 | Work | Temporary execution artifacts | workflow-owned folders |
 
+Machine-readable `doc_kind` values are limited to `project-map`, `project-decision`, `project-material`, and `project-work`.
 문서가 하나의 Drawer에 들어가지 않으면 쪼개거나 만들지 않습니다. 회계에서 계정과목을 임의로 늘리지 않는 것과 같은 원칙입니다.
 
 ## 7 Gatekeeper
@@ -79,7 +80,7 @@ Tensei Slime은 문서 서랍을 네 개만 허용합니다.
 - `MasterMap`은 `docs/MASTER-MAP.md`에 있어야 합니다.
 - 중첩 `MasterMap`은 차단됩니다.
 - Material 문서는 `MasterMap`에 등록되어야 합니다.
-- 정본 문서는 metadata를 선언해야 합니다.
+- 정본 문서는 Four Drawers 중 하나의 metadata를 선언해야 합니다.
 - project scaffold는 항상 같은 최소 구조를 만들어야 합니다.
 
 ## 8 Workspace Root
@@ -99,3 +100,4 @@ Tensei Slime은 문서 서랍을 네 개만 허용합니다.
 
 - 2026-06-27 v1 - Initial public framework document.
 - 2026-06-27 v2 - Added accounting-origin explanation and Korean technical framing.
+- 2026-06-27 v3 - Documented the Four Drawers machine-readable doc_kind contract.

@@ -1,9 +1,9 @@
 ---
-name: slime-wiw
+name: wiw
 description: Use when a conversation is drifting, the user's intent has changed through corrections, the agent needs to restate what the user really wants, or work should return to the MasterMap/Chronicle before continuing.
 ---
 
-# Slime WIW
+# WIW
 
 ## Overview
 

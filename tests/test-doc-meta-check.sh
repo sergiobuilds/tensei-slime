@@ -27,3 +27,19 @@ if "$ROOT/bin/doc-meta-check" "$TMP/project/docs/bad.md" >/tmp/tensei-slime-doc-
   echo "missing metadata should fail" >&2
   exit 1
 fi
+
+cat > "$TMP/project/docs/rule.md" <<'DOC'
+---
+doc_kind: rule
+status: canonical
+version: 2026-01-01_v1
+canonical_path: self
+---
+
+# Rule
+DOC
+
+if "$ROOT/bin/doc-meta-check" "$TMP/project/docs/rule.md" >/tmp/tensei-slime-doc-meta.out 2>&1; then
+  echo "non-drawer doc_kind should fail" >&2
+  exit 1
+fi

@@ -8,3 +8,5 @@
 - 2026-06-27 00:03 | finding | Gatekeeper tests, skill validation, and public safety scan passed in the draft package.
 - 2026-06-27 00:04 | decision | Public explanation should reveal the accounting origin: 비목, 세목, 세세목 became project hierarchy, document drawers, and duplicate-control rules.
 - 2026-06-27 00:05 | decision | Add Slime WIW so live conversations can return to user intent, MasterMap, and Chronicle before continuing.
+- 2026-06-27 00:06 | decision | Shorten functional skill names to hygiene, tidy, savepoint, and wiw while keeping tensei-slime as the main entry skill.
+- 2026-06-27 00:07 | finding | Four Drawers must be enforced in doc-meta-check by rejecting non-drawer doc_kind values such as rule, fact, procedure, explanation, task, and record.

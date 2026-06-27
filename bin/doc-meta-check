@@ -29,9 +29,9 @@ if [ -z "$fm" ]; then
 fi
 
 err=""
-echo "$fm" | grep -qE '^doc_kind:[[:space:]]*(rule|fact|procedure|explanation|task|record|project-map|project-decision|project-material|project-work)[[:space:]]*$' \
+echo "$fm" | grep -qE '^doc_kind:[[:space:]]*(project-map|project-decision|project-material|project-work)[[:space:]]*$' \
   || err="$err
-  doc_kind missing or invalid"
+  doc_kind missing or invalid; use one of the Four Drawers: project-map, project-decision, project-material, project-work"
 echo "$fm" | grep -qE '^status:[[:space:]]*(canonical|working|archived|deprecated)[[:space:]]*$' \
   || err="$err
   status missing or invalid"

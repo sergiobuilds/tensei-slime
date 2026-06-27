@@ -1,9 +1,9 @@
 ---
-name: slime-project
+name: hygiene
 description: Use when answering whether something exists, deciding current versus legacy project state, cleaning project docs/routes/assets, placing work in a MasterMap tree, or preventing duplicate maps and document sprawl.
 ---
 
-# Slime Project
+# Hygiene
 
 ## Overview
 

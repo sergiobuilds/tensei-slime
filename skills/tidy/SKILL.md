@@ -1,9 +1,9 @@
 ---
-name: slime-root
+name: tidy
 description: Use when checking or cleaning workspace root clutter, loose files, temporary folders, archive placement, duplicate root names, or agent-created files outside a repository.
 ---
 
-# Slime Root
+# Tidy
 
 ## Overview
 

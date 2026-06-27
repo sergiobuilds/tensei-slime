@@ -1,9 +1,9 @@
 ---
-name: slime-save
+name: savepoint
 description: Use when ending a session, handing off to another agent, recording decisions, closing work back into the MasterMap, or preventing completed work from staying only in chat history.
 ---
 
-# Slime Save
+# Savepoint
 
 ## Overview
 

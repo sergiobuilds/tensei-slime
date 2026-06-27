@@ -35,7 +35,7 @@
 | 4 | done | Hook samples | `hooks/` |
 | 5 | done | Framework docs | `docs/framework.md` |
 | 6 | done | Test suite | `tests/` |
-| 7 | done | Intent mirror skill | `skills/slime-wiw/SKILL.md` |
+| 7 | done | Intent mirror skill | `skills/wiw/SKILL.md` |
 
 ## 5 Open / Unconfirmed
 
@@ -52,7 +52,7 @@
 | `docs/framework.md` | Material | Public concept and hierarchy |
 | `docs/hooks.md` | Material | Hook installation and behavior |
 | `docs/skill-adapters.md` | Material | Skill usage and adapter map |
-| `skills/slime-wiw/SKILL.md` | Work | Intent mirror skill adapter |
+| `skills/wiw/SKILL.md` | Work | Intent mirror skill adapter |
 
 ## 7 Status
 
@@ -66,3 +66,5 @@
 - 2026-06-27 v2 - Updated status after Gatekeeper tests and public safety scan passed.
 - 2026-06-27 v3 - Added accounting-origin framing to public narrative.
 - 2026-06-27 v4 - Added Slime WIW adapter to keep live intent aligned with MasterMap and Chronicle.
+- 2026-06-27 v5 - Shortened public skill names to hygiene, tidy, savepoint, and wiw.
+- 2026-06-27 v6 - Tightened Gatekeeper metadata checks to enforce only the Four Drawers doc_kind values.
