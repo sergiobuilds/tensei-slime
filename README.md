@@ -1,44 +1,55 @@
 # Tensei Slime
 
-> 전생해도 기억하고, 잡템은 먹어 치우는 레포 슬라임.
+Tensei Slime은 전생해도 프로젝트 기억을 잃지 않습니다.
+슬라임처럼 임시 문서, 중복 지도, 낡은 handoff, 흩어진 작업 기록을 먹어 치웁니다.
+레포지토리는 다시 하나의 `MasterMap`에서 시작합니다.
 
-AI 에이전트가 만든 임시 문서, 중복 지도, 낡은 handoff, 흩어진 작업 기록을 먹고,
-프로젝트를 하나의 `MasterMap`으로 다시 환생시킵니다.
+AI 에이전트가 장기간 다루는 레포지토리에 계층 구조, 결정 이력, 문서 분류, 검증 절차를 부여하는 프로젝트 일관성 레이어입니다.
 
-여기까지가 은유입니다.
-그 다음부터는 계약입니다.
+**목차**: 1 개요 · 2 문제 · 3 회계 모델 · 4 핵심 계약 · 5 작동 방식 · 6 구성 파일 · 7 빠른 시작 · 8 에이전트 사용 규칙 · 9 포함된 스킬 · 10 한 줄 요약 · 11 License · 12 변경 이력
 
-Tensei Slime은 AI 에이전트가 장기적으로 관리하는 레포지토리를 위한
-프로젝트 일관성 계층입니다. 프로젝트의 계층 구조, 결정 기록, 문서 생성 규칙,
-검증 훅을 하나의 작동 방식으로 묶습니다.
+## 1 개요
 
-## 왜 필요한가
+Tensei Slime은 AI 에이전트가 만든 작업물을 하나의 운영 계약 안에서 관리합니다.
 
-AI 코딩 에이전트는 파일을 잘 만듭니다. 문제는 너무 잘 만든다는 것입니다.
+| 계약 | 역할 |
+|---|---|
+| `MasterMap` | 프로젝트의 단일 진입점과 계층 구조를 관리합니다. |
+| `Chronicle` | 결정, 발견, 수동 조치, 보류 사항을 append-only로 기록합니다. |
+| `Four Drawers` | 문서를 네 종류로 제한합니다. |
+| `Gatekeeper` | 구조 규칙을 검사기와 훅으로 검증합니다. |
 
-한 번의 작업에서는 괜찮아 보입니다. 하지만 세션이 바뀌고, 에이전트가 바뀌고,
-작업이 여러 갈래로 쌓이면 레포는 금방 흐려집니다.
+이 레이어의 목적은 다음 세션의 에이전트가 프로젝트를 다시 추측하지 않게 하는 것입니다.
 
-- 어떤 문서가 현재 정본인지 알기 어려워집니다.
-- 하위 프로젝트마다 별도 지도나 계획서가 생깁니다.
-- 예전 handoff와 archive가 현재 상태처럼 읽힙니다.
-- 결정의 이유는 채팅 로그 속으로 사라집니다.
-- 다음 에이전트는 프로젝트를 이어받는 대신 다시 추측합니다.
+## 2 문제
 
-Tensei Slime은 이 문제를 "더 좋은 프롬프트"로 해결하지 않습니다.
-프로젝트가 반드시 돌아와야 하는 구조를 만듭니다.
+AI 코딩 에이전트는 파일을 빠르게 만듭니다.
 
-## 회계에서 온 아이디어
+세션이 바뀌고 작업이 누적되면 다음 문제가 생깁니다.
 
-Tensei Slime의 출발점은 회계의 `비목 / 세목 / 세세목` 사고방식입니다.
+| 문제 | 결과 |
+|---|---|
+| 정본 문서가 여러 개 생깁니다. | 현재 기준을 찾기 어렵습니다. |
+| 하위 프로젝트마다 별도 지도가 생깁니다. | 프로젝트 구조가 중복됩니다. |
+| handoff와 archive가 섞입니다. | 과거 상태가 현재 상태처럼 읽힙니다. |
+| 결정 이유가 채팅에만 남습니다. | 다음 에이전트가 맥락을 복원하지 못합니다. |
+| 임시 산출물이 정리되지 않습니다. | 레포지토리의 작업 경계가 흐려집니다. |
 
-회계에서는 비용을 아무 데나 넣지 않습니다. 큰 항목과 작은 항목을 나누고,
-서로 섞이면 안 되는 것들을 분리합니다. 같은 비용을 두 번 잡지 않고,
-근거 없는 분류를 만들지 않습니다.
+Tensei Slime은 이 문제를 프롬프트 규칙만으로 해결하지 않습니다.
+레포지토리 안에 반복 가능한 구조와 검증 절차를 둡니다.
 
-Tensei Slime은 이 사고방식을 AI 프로젝트에 적용합니다.
+## 3 회계 모델
 
-| 회계적 사고 | 프로젝트에서의 표현 |
+Tensei Slime의 계층 모델은 회계의 `비목 / 세목 / 세세목` 사고에서 출발합니다.
+
+회계에서는 항목을 명확히 나눕니다.
+서로 다른 성격의 비용을 섞지 않습니다.
+같은 비용을 중복 인식하지 않습니다.
+근거 없는 계정과목을 만들지 않습니다.
+
+Tensei Slime은 이 원칙을 AI 프로젝트 관리에 적용합니다.
+
+| 회계적 사고 | 프로젝트 표현 |
 |---|---|
 | 비목 | 최상위 프로젝트 |
 | 세목 | 하위 프로젝트 |
@@ -46,94 +57,102 @@ Tensei Slime은 이 사고방식을 AI 프로젝트에 적용합니다.
 | 전표와 증빙 | `Chronicle`과 자료 문서 |
 | 계정과목 통제 | `Four Drawers`와 `Gatekeeper` |
 
-즉, 이 도구는 단순한 문서 정리기가 아닙니다.
-회계사가 레포지토리를 본다면 어떻게 계층화하고, 분류하고, 중복을 막을지에 대한 구현입니다.
+이 모델의 기준은 분리, 중복 방지, 증빙, 임의 분류 금지입니다.
 
-## 핵심 구성
+## 4 핵심 계약
 
-| 구성요소 | 역할 |
-|---|---|
-| `MasterMap` | 프로젝트의 단일 입구이자 계층 구조입니다 |
-| `Chronicle` | 결정과 운영 이력을 남기는 append-only 기록입니다 |
-| `Four Drawers` | 문서를 네 종류로만 제한하는 문서 분류 모델입니다 |
-| `Gatekeeper` | 구조가 깨지는 것을 막는 검사기와 훅입니다 |
+### 4.1 MasterMap
 
-## MasterMap
-
-`MasterMap`은 프로젝트의 현재 상태를 보는 단일 입구입니다.
+`MasterMap`은 프로젝트의 현재 상태를 보는 단일 진입점입니다.
 
 모든 작업은 이 계층 안에서 관리됩니다.
 
 ```text
 MasterMap
-  1. 최상위 프로젝트      # 회계의 비목에 해당
-    1.1 하위 프로젝트    # 회계의 세목에 해당
+  1. 최상위 프로젝트
+    1.1 하위 프로젝트
     1.2 하위 프로젝트
-      1.2.1 작업 단위   # 회계의 세세목에 해당
+      1.2.1 작업 단위
       1.2.2 작업 단위
   2. 최상위 프로젝트
 ```
 
-에이전트는 아무 파일이나 열고 시작하지 않습니다.
-먼저 `docs/MASTER-MAP.md`를 읽고, 현재 작업이 어느 계층에 속하는지 확인합니다.
+에이전트는 작업을 시작하기 전에 [docs/MASTER-MAP.md](docs/MASTER-MAP.md)를 읽습니다.
+에이전트는 작업이 끝나면 `MasterMap`에 상태를 반영합니다.
 
-작업이 끝나면 다시 `MasterMap`으로 돌아와 상태를 갱신합니다.
-그래서 열 번째 에이전트가 와도 프로젝트를 처음부터 추측하지 않습니다.
+### 4.2 Chronicle
 
-## Chronicle
+`Chronicle`은 코드 diff에 남지 않는 프로젝트 맥락을 기록합니다.
 
-`Chronicle`은 결정 기록입니다.
+| 기록 대상 | 예시 |
+|---|---|
+| decision | 방향 선택, 범위 변경 |
+| finding | 확인된 사실, 구조 드리프트 |
+| ops | 수동 조치, 운영 처리 |
+| defer | 보류한 작업, 후속 확인 |
 
-코드 diff에는 남지 않지만 프로젝트 이해에 필요한 것들이 있습니다.
+기록은 [docs/CHRONICLE.md](docs/CHRONICLE.md)에 append-only로 남깁니다.
 
-- 왜 이 방향을 선택했는지.
-- 어떤 접근을 버렸는지.
-- 어떤 수동 조치를 했는지.
-- 무엇을 보류했는지.
+### 4.3 Four Drawers
 
-이런 내용은 `docs/CHRONICLE.md`에 append-only로 남깁니다.
-프로젝트가 전생해도 기억을 잃지 않게 하는 장치입니다.
+`Four Drawers`는 문서 생성을 네 종류로 제한합니다.
 
-## Four Drawers
+| Drawer | 의미 | 기본 위치 | `doc_kind` |
+|---|---|---|---|
+| Map | 현재 프로젝트 구조와 상태 | [docs/MASTER-MAP.md](docs/MASTER-MAP.md) | `project-map` |
+| Decision | 결정과 이유 | [docs/CHRONICLE.md](docs/CHRONICLE.md) | `project-decision` |
+| Material | 원자료, 명세, 분석 | [docs/](docs/) | `project-material` |
+| Work | 진행 중인 작업 산출물 | 워크플로우별 작업 폴더 | `project-work` |
 
-Tensei Slime은 문서를 네 종류로만 나눕니다.
-회계에서 계정과목을 아무렇게나 늘리지 않는 것처럼, 문서도 정해진 서랍 밖으로 늘리지 않습니다.
+새 문서는 Four Drawers 중 하나에 들어가야 합니다.
+들어갈 Drawer가 없으면 새 문서를 만들지 않고 기존 정본에 흡수합니다.
 
-| 서랍 | 의미 | 기본 위치 |
-|---|---|---|
-| Map | 현재 프로젝트 구조와 상태 | `docs/MASTER-MAP.md` |
-| Decision | 결정과 이유 | `docs/CHRONICLE.md` |
-| Material | 원자료, 명세, 분석 | `docs/` |
-| Work | 진행 중인 작업 산출물 | 워크플로우별 작업 폴더 |
+### 4.4 Gatekeeper
 
-검사기는 이를 `project-map`, `project-decision`, `project-material`, `project-work` 네 값으로만 받습니다.
-새 문서를 만들기 전에 먼저 어느 서랍에 들어갈지 정해야 합니다.
-들어갈 서랍이 없으면 새 문서를 만들지 않고 기존 정본에 흡수합니다.
+`Gatekeeper`는 자연어 규칙을 검사 가능한 계약으로 바꿉니다.
 
-## Gatekeeper
+| 검사 | 내용 |
+|---|---|
+| `master-map-check` | [docs/MASTER-MAP.md](docs/MASTER-MAP.md) 위치, 중첩 지도, 필수 섹션을 검사합니다. |
+| `doc-meta-check` | 정본 문서의 metadata와 Four Drawers `doc_kind`를 검사합니다. |
+| `doc-registry-check` | [docs/](docs/) 문서가 `MasterMap`에 등록되어 있는지 검사합니다. |
+| `project-scaffold` | 새 프로젝트의 최소 구조를 생성합니다. |
 
-`Gatekeeper`는 말로만 존재하는 규칙을 검사 가능한 계약으로 바꿉니다.
+## 5 작동 방식
 
-포함된 검사기는 다음을 확인합니다.
+### 5.1 기본 흐름
 
-- `MASTER-MAP.md`는 최상위 프로젝트의 `docs/` 아래 하나만 존재해야 합니다.
-- 하위 프로젝트는 별도 `MASTER-MAP.md`를 만들지 않고 상위 `MasterMap`에 기록해야 합니다.
-- `docs/` 안의 자료 문서는 `MasterMap`에 등록되어 있어야 합니다.
-- 정본 문서는 Four Drawers 중 하나의 metadata 계약을 가져야 합니다.
-- 프로젝트 scaffold는 항상 같은 최소 구조를 만들어야 합니다.
+에이전트는 다음 순서로 작업합니다.
 
-## 구성 파일
+1. [docs/MASTER-MAP.md](docs/MASTER-MAP.md)를 읽습니다.
+2. 작업이 들어갈 Work Tree 위치를 확인합니다.
+3. 새 문서를 Four Drawers 중 하나로 분류합니다.
+4. 중요한 결정은 [docs/CHRONICLE.md](docs/CHRONICLE.md)에 기록합니다.
+5. 작업 완료 전 Gatekeeper 검사를 실행합니다.
+6. 결과를 다시 `MasterMap`에 반영합니다.
 
-```text
-bin/        Gatekeeper 검사기
-docs/       Tensei Slime 자체의 MasterMap과 설명 문서
-hooks/      git hook 샘플
-skills/     에이전트용 skill adapter
-templates/  MasterMap, Chronicle, PASSDOWN 템플릿
-tests/      검사기와 템플릿 검증 테스트
-```
+### 5.2 구조 규칙
 
-## 빠른 시작
+| 규칙 | 설명 |
+|---|---|
+| 지도는 하나입니다. | 최상위 프로젝트의 [docs/MASTER-MAP.md](docs/MASTER-MAP.md)만 current map입니다. |
+| 하위 프로젝트는 새 지도를 만들지 않습니다. | 상위 `MasterMap`의 Work Tree에 기록합니다. |
+| 문서는 네 Drawer 중 하나입니다. | 임의의 문서 종류를 추가하지 않습니다. |
+| 결정은 기록합니다. | 코드에 남지 않는 결정은 `Chronicle`에 남깁니다. |
+| 검증 후 완료합니다. | Gatekeeper 통과 전에는 구조가 안정적이라고 말하지 않습니다. |
+
+## 6 구성 파일
+
+| 경로 | 역할 |
+|---|---|
+| [bin/](bin/) | Gatekeeper 검사기 |
+| [docs/](docs/) | Tensei Slime 자체의 MasterMap과 설명 문서 |
+| [hooks/](hooks/) | git hook 샘플 |
+| [skills/](skills/) | 에이전트용 skill adapter |
+| [templates/](templates/) | MasterMap, Chronicle, PASSDOWN 템플릿 |
+| [tests/](tests/) | 검사기와 템플릿 검증 테스트 |
+
+## 7 빠른 시작
 
 ```bash
 bin/project-scaffold /path/to/project
@@ -141,35 +160,36 @@ cd /path/to/project
 /path/to/tensei-slime/bin/master-map-check docs/MASTER-MAP.md
 ```
 
-git hook을 쓰려면 `hooks/pre-push.sample`을 프로젝트의 hook 경로에 복사하고,
+git hook을 쓰려면 [hooks/pre-push.sample](hooks/pre-push.sample)을 프로젝트의 hook 경로에 복사합니다.
 필요하면 `TENSEI_SLIME_HOME`에 Tensei Slime 경로를 지정합니다.
 
-## 에이전트 사용 규칙
+## 8 에이전트 사용 규칙
 
-에이전트는 다음 순서로 작업합니다.
+| 상황 | 사용할 계약 |
+|---|---|
+| 프로젝트 구조를 확인합니다. | `MasterMap` |
+| 결정 이유를 남깁니다. | `Chronicle` |
+| 새 문서를 만듭니다. | `Four Drawers` |
+| 구조 안정성을 확인합니다. | `Gatekeeper` |
 
-1. `docs/MASTER-MAP.md`를 먼저 읽습니다.
-2. 작업이 들어갈 Work Tree 위치를 확인합니다.
-3. 새 문서는 Four Drawers 중 하나로 분류합니다.
-4. 중요한 결정은 `docs/CHRONICLE.md`에 남깁니다.
-5. 작업 완료 전 Gatekeeper 검사를 실행합니다.
-6. 결과를 다시 `MasterMap`에 반영합니다.
+## 9 포함된 스킬
 
-## 포함된 스킬
-
-| 스킬 | 원래 역할 |
+| 스킬 | 역할 |
 |---|---|
 | `tensei-slime` | 전체 Tensei Slime 모델 진입점 |
 | `hygiene` | 현재/과거/문서/런타임을 나눠 보는 프로젝트 정리 |
 | `tidy` | 레포 밖 workspace root 청소와 분류 |
 | `savepoint` | 결정 기록, handoff, 작업 종료 반영 |
-| `wiw` | 대화 중 의도와 성공기준을 정본 기준으로 다시 비추는 거울 |
+| `wiw` | 대화 중 의도와 성공 기준을 정본 기준으로 재확인 |
 
-## 한 줄 요약
+## 10 한 줄 요약
 
-Tensei Slime은 AI 에이전트가 만든 작업물 더미를 먹고,
-프로젝트를 하나의 계층 구조와 기억을 가진 레포로 다시 정렬합니다.
+Tensei Slime은 AI 에이전트가 만든 작업물 더미를 하나의 계층 구조, 결정 기록, 문서 규칙, 검증 절차로 정렬합니다.
 
-## License
+## 11 License
 
 MIT.
+
+## 12 변경 이력
+
+- 2026-06-27 v1 - README 문체를 첫 3문장 후킹과 기술 문서 구조로 평탄화했습니다.

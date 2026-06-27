@@ -68,3 +68,4 @@
 - 2026-06-27 v4 - Added Slime WIW adapter to keep live intent aligned with MasterMap and Chronicle.
 - 2026-06-27 v5 - Shortened public skill names to hygiene, tidy, savepoint, and wiw.
 - 2026-06-27 v6 - Tightened Gatekeeper metadata checks to enforce only the Four Drawers doc_kind values.
+- 2026-06-27 v7 - Flattened README after the first three hook sentences into a numbered technical document structure.
