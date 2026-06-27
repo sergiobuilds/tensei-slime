@@ -17,6 +17,7 @@ canonical_path: self
 | `slime-project` | The user asks whether something exists, which docs are current, or where work fits in the MasterMap tree |
 | `slime-root` | The user asks about workspace root clutter, temporary folders, archives, or root layout |
 | `slime-save` | The user ends a session, asks for handoff, or needs decisions recorded |
+| `slime-wiw` | The conversation is drifting and the agent needs to restate intent against the MasterMap and Chronicle |
 
 ## 2 Adapter Pattern
 
@@ -28,6 +29,16 @@ Agents that only support instruction files can copy this instruction into their 
 Before changing project structure or docs, read docs/MASTER-MAP.md. Put work into the Work Tree, record decisions in docs/CHRONICLE.md, create documents only inside the Four Drawers, and run the Gatekeeper checks before claiming the project is coherent.
 ```
 
-## 3 Change History
+## 3 Mapping From Earlier Skill Names
+
+| Earlier/internal name | Public Tensei Slime skill |
+|---|---|
+| `project-hygiene` | `slime-project` |
+| `home-tidy` | `slime-root` |
+| `savepoint` / `save` | `slime-save` |
+| `wiw` | `slime-wiw` |
+
+## 4 Change History
 
 - 2026-06-27 v1 - Initial skill adapter documentation.
+- 2026-06-27 v2 - Added Slime WIW and mapping from earlier/internal skill names.

@@ -13,7 +13,7 @@
 
 | Area | Current state | Canonical pointer |
 |---|---|---|
-| Framework | draft | `docs/framework.md` |
+| Framework | updated | `docs/framework.md` |
 | Hooks | draft | `docs/hooks.md` |
 | Skills | draft | `docs/skill-adapters.md` |
 | Checks | implemented | `bin/` |
@@ -35,6 +35,7 @@
 | 4 | done | Hook samples | `hooks/` |
 | 5 | done | Framework docs | `docs/framework.md` |
 | 6 | done | Test suite | `tests/` |
+| 7 | done | Intent mirror skill | `skills/slime-wiw/SKILL.md` |
 
 ## 5 Open / Unconfirmed
 
@@ -51,14 +52,17 @@
 | `docs/framework.md` | Material | Public concept and hierarchy |
 | `docs/hooks.md` | Material | Hook installation and behavior |
 | `docs/skill-adapters.md` | Material | Skill usage and adapter map |
+| `skills/slime-wiw/SKILL.md` | Work | Intent mirror skill adapter |
 
 ## 7 Status
 
 - Last verified signal: `./tests/run.sh` passed.
-- Progress: public package draft assembled and self-checked.
+- Progress: public package draft assembled, self-checked, accounting-origin framing added, and WIW adapter added.
 - Next return point: upstream packaging and release decision.
 
 ## 8 Change History
 
 - 2026-06-27 v1 - Initial public Tensei Slime MasterMap.
 - 2026-06-27 v2 - Updated status after Gatekeeper tests and public safety scan passed.
+- 2026-06-27 v3 - Added accounting-origin framing to public narrative.
+- 2026-06-27 v4 - Added Slime WIW adapter to keep live intent aligned with MasterMap and Chronicle.

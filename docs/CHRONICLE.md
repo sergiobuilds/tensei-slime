@@ -6,3 +6,5 @@
 - 2026-06-27 00:01 | decision | Kept MasterMap, Chronicle, Four Drawers, and Gatekeeper as the internal weapons.
 - 2026-06-27 00:02 | decision | Public package must remove personal paths, private infrastructure, company references, and local auth assumptions.
 - 2026-06-27 00:03 | finding | Gatekeeper tests, skill validation, and public safety scan passed in the draft package.
+- 2026-06-27 00:04 | decision | Public explanation should reveal the accounting origin: 비목, 세목, 세세목 became project hierarchy, document drawers, and duplicate-control rules.
+- 2026-06-27 00:05 | decision | Add Slime WIW so live conversations can return to user intent, MasterMap, and Chronicle before continuing.
