@@ -2,6 +2,12 @@
 # Tensei Slime pre-push hook for this repository.
 set -uo pipefail
 
+# 전역 홈경로·거버넌스 게이트를 먼저 태운다 (core.hooksPath를 로컬로 덮어써
+# 전역 hook이 안 걸리는 저장소다 — 2026-08-16)
+if [ -x "$HOME/.config/git/hooks/pre-push" ]; then
+  "$HOME/.config/git/hooks/pre-push" "$@" || exit 1
+fi
+
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
 TOOLKIT="$ROOT"
 
