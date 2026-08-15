@@ -4,9 +4,15 @@ set -uo pipefail
 
 # 전역 홈경로·거버넌스 게이트를 먼저 태운다 (core.hooksPath를 로컬로 덮어써
 # 전역 hook이 안 걸리는 저장소다 — 2026-08-16)
-if [ -x "$HOME/.config/git/hooks/pre-push" ]; then
-  "$HOME/.config/git/hooks/pre-push" "$@" || exit 1
+# 게이트가 없으면 통과가 아니라 차단이다(fail-closed). 없어진 것을 조용히 넘기면
+# 검사가 죽은 줄 모르고 지나간다. (2026-08-16 QA)
+_gate="$HOME/.config/git/hooks/pre-push"
+if [ ! -x "$_gate" ]; then
+  echo "차단: 전역 홈경로 게이트를 찾을 수 없다 ($_gate)." >&2
+  echo "  게이트가 사라졌거나 실행 권한을 잃었다. 복구 전에는 push하지 않는다." >&2
+  exit 1
 fi
+"$_gate" "$@" || exit 1
 
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
 TOOLKIT="$ROOT"
