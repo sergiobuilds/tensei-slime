@@ -27,15 +27,15 @@
 
 ## 4 Work Tree
 
-| Number | Status | Item | Link |
-|---|---|---|---|
-| 1 | done | Gatekeeper shell checks | `bin/` |
-| 2 | done | Public templates | `templates/` |
-| 3 | done | Public skill adapters | `skills/` |
-| 4 | done | Hook samples | `hooks/` |
-| 5 | done | Framework docs | `docs/framework.md` |
-| 6 | done | Test suite | `tests/` |
-| 7 | done | Intent mirror skill | `skills/wiw/SKILL.md` |
+| 번호 | leaf ID | 상태 | 항목 | 완료 증거 · 전이 조건 |
+|---|---|---|---|---|
+| 1 | L1 | completed | Gatekeeper shell checks | `bin/` |
+| 2 | L2 | completed | Public templates | `templates/` |
+| 3 | L3 | completed | Public skill adapters | `skills/` |
+| 4 | L4 | completed | Hook samples | `hooks/` |
+| 5 | L5 | completed | Framework docs | `docs/framework.md` |
+| 6 | L6 | completed | Test suite | `tests/` |
+| 7 | L7 | completed | Intent mirror skill | `skills/wiw/SKILL.md` |
 
 ## 5 Open / Unconfirmed
 
@@ -70,3 +70,4 @@
 - 2026-06-27 v6 - Tightened Gatekeeper metadata checks to enforce only the Four Drawers doc_kind values.
 - 2026-06-27 v7 - Flattened README after the first three hook sentences into a numbered technical document structure.
 - 2026-06-27 v8 - Strengthened the README opening three sentences while preserving the technical document structure.
+- 2026-09-04 — Work Tree 5열 표준화
